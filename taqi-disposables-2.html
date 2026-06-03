@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Taqi Disposable Trader — Karachi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root{
+      --ink:#0d1f14;
+      --green:#1a6640;
+      --green2:#2d8a57;
+      --lime:#a8e063;
+      --cream:#f7f4ee;
+      --warm:#ede9df;
+      --gold:#b8932a;
+      --gray:#5a6b60;
+      --border:#dde8e0;
+      --white:#ffffff;
+    }
+    html{scroll-behavior:smooth;}
+    body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+
+    /* ── NAV ── */
+    nav{
+      position:fixed;top:0;left:0;right:0;z-index:200;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:0 6%;height:68px;
+      background:rgba(247,244,238,0.92);backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--border);
+    }
+    .logo{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:700;color:var(--green);letter-spacing:-0.3px;text-decoration:none;}
+    .logo b{color:var(--gold);}
+    .nav-links{display:flex;gap:2rem;list-style:none;}
+    .nav-links a{text-decoration:none;color:var(--gray);font-size:0.88rem;font-weight:500;letter-spacing:0.2px;transition:color 0.2s;}
+    .nav-links a:hover{color:var(--green);}
+    .nav-wa{background:var(--green);color:#fff!important;padding:0.48rem 1.2rem;border-radius:100px;font-size:0.82rem!important;font-weight:600!important;letter-spacing:0.3px;}
+    .nav-wa:hover{background:var(--green2)!important;}
+    @media(max-width:700px){.nav-links{display:none;}}
+
+    /* ── HERO ── */
+    .hero{
+      min-height:100vh;display:grid;place-items:center;
+      padding:100px 6% 70px;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 30%, rgba(168,224,99,0.13) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 10% 80%, rgba(26,102,64,0.09) 0%, transparent 60%),
+        var(--cream);
+      position:relative;overflow:hidden;
+    }
+    .hero-inner{max-width:640px;}
+    .hero-pill{
+      display:inline-flex;align-items:center;gap:0.5rem;
+      background:var(--white);border:1px solid var(--border);
+      padding:0.35rem 1rem;border-radius:100px;
+      font-size:0.75rem;font-weight:600;color:var(--green);
+      letter-spacing:0.8px;text-transform:uppercase;
+      margin-bottom:1.8rem;
+      box-shadow:0 2px 12px rgba(26,102,64,0.08);
+    }
+    .hero-pill span{width:7px;height:7px;border-radius:50%;background:var(--lime);display:inline-block;animation:pulse 2s infinite;}
+    @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+    .hero h1{
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(3rem,7vw,5.2rem);
+      line-height:1.05;font-weight:700;
+      color:var(--ink);margin-bottom:1.4rem;
+      letter-spacing:-1px;
+    }
+    .hero h1 em{color:var(--green);font-style:italic;}
+    .hero p{font-size:1.05rem;color:var(--gray);line-height:1.75;margin-bottom:2.5rem;font-weight:300;max-width:500px;}
+    .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3.5rem;}
+    .btn-solid{
+      background:var(--green);color:#fff;
+      padding:0.9rem 2rem;border-radius:100px;
+      text-decoration:none;font-weight:600;font-size:0.92rem;
+      letter-spacing:0.2px;
+      display:inline-flex;align-items:center;gap:0.5rem;
+      transition:all 0.25s;
+      box-shadow:0 6px 24px rgba(26,102,64,0.28);
+    }
+    .btn-solid:hover{background:var(--green2);transform:translateY(-2px);box-shadow:0 10px 32px rgba(26,102,64,0.35);}
+    .btn-outline{
+      background:transparent;color:var(--green);
+      padding:0.9rem 2rem;border-radius:100px;
+      text-decoration:none;font-weight:600;font-size:0.92rem;
+      border:2px solid var(--green);
+      transition:all 0.25s;
+    }
+    .btn-outline:hover{background:var(--green);color:#fff;}
+    .hero-stats{
+      display:flex;gap:0;
+      border-top:1px solid var(--border);padding-top:2rem;
+    }
+    .stat{padding-right:2.5rem;margin-right:2.5rem;border-right:1px solid var(--border);}
+    .stat:last-child{border:none;margin:0;padding:0;}
+    .stat-n{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--green);line-height:1;}
+    .stat-l{font-size:0.78rem;color:var(--gray);margin-top:0.3rem;font-weight:400;}
+
+    /* deco circle */
+    .hero-deco{
+      position:absolute;right:-120px;top:50%;transform:translateY(-50%);
+      width:520px;height:520px;border-radius:50%;
+      border:1px solid rgba(26,102,64,0.1);
+      pointer-events:none;
+    }
+    .hero-deco::before{
+      content:'';position:absolute;inset:40px;border-radius:50%;
+      border:1px solid rgba(26,102,64,0.08);
+    }
+    .hero-deco::after{
+      content:'';position:absolute;inset:100px;border-radius:50%;
+      background:radial-gradient(circle,rgba(168,224,99,0.1),transparent);
+    }
+
+    /* ── PRODUCTS BANNER ── */
+    .prod-banner{
+      padding:80px 6%;
+      display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+      background:var(--white);
+    }
+    .prod-banner-left .eyebrow{font-size:0.72rem;font-weight:600;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:1rem;}
+    .prod-banner-left h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.15;color:var(--ink);margin-bottom:1rem;}
+    .prod-banner-left p{color:var(--gray);font-size:0.95rem;line-height:1.75;font-weight:300;margin-bottom:2rem;}
+    .prod-chips{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:2rem;}
+    .chip{background:var(--warm);color:var(--green);font-size:0.78rem;font-weight:500;padding:0.35rem 0.85rem;border-radius:100px;border:1px solid var(--border);}
+    .prod-banner-right{
+      background:var(--cream);border-radius:20px;padding:2.5rem;
+      display:grid;grid-template-columns:1fr 1fr;gap:1rem;
+    }
+    .mini-card{
+      background:white;border-radius:12px;padding:1.2rem;
+      border:1px solid var(--border);text-align:center;
+      transition:all 0.2s;
+    }
+    .mini-card:hover{border-color:var(--green);transform:translateY(-2px);}
+    .mini-icon{font-size:1.8rem;margin-bottom:0.5rem;}
+    .mini-name{font-size:0.78rem;font-weight:500;color:var(--ink);}
+
+    /* ── WHY US ── */
+    .why{
+      margin:0 5%;border-radius:24px;
+      background:linear-gradient(135deg,var(--green) 0%,#0f4a2a 100%);
+      padding:70px 6%;color:white;
+      position:relative;overflow:hidden;
+    }
+    .why::before{
+      content:'';position:absolute;top:-80px;right:-80px;
+      width:300px;height:300px;border-radius:50%;
+      background:rgba(168,224,99,0.08);
+    }
+    .why .eyebrow{font-size:0.72rem;font-weight:600;color:var(--lime);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:1rem;}
+    .why h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:700;margin-bottom:0.8rem;}
+    .why p{color:rgba(255,255,255,0.65);font-size:0.95rem;line-height:1.7;font-weight:300;margin-bottom:3rem;}
+    .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;}
+    .why-card{background:rgba(255,255,255,0.07);border-radius:16px;padding:1.5rem;border:1px solid rgba(255,255,255,0.1);transition:all 0.2s;}
+    .why-card:hover{background:rgba(255,255,255,0.12);}
+    .why-card-icon{font-size:1.6rem;margin-bottom:0.8rem;}
+    .why-card-title{font-weight:600;font-size:0.95rem;margin-bottom:0.4rem;}
+    .why-card-desc{font-size:0.82rem;color:rgba(255,255,255,0.6);line-height:1.6;}
+
+    /* ── CONTACT ── */
+    .contact{padding:80px 6%;background:var(--cream);}
+    .contact-wrap{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+    .contact-left .eyebrow{font-size:0.72rem;font-weight:600;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:1rem;}
+    .contact-left h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:700;color:var(--ink);margin-bottom:0.6rem;}
+    .contact-left p{color:var(--gray);font-size:0.88rem;line-height:1.7;margin-bottom:1.8rem;}
+    .citem{
+      display:flex;align-items:center;gap:1rem;
+      padding:1rem 1.2rem;background:white;
+      border-radius:12px;border:1px solid var(--border);
+      margin-bottom:0.8rem;text-decoration:none;color:var(--ink);
+      transition:all 0.2s;
+    }
+    .citem:hover{border-color:var(--green);box-shadow:0 4px 20px rgba(26,102,64,0.1);}
+    .citem-icon{width:40px;height:40px;min-width:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+    .ci-wa{background:#e6faf0;}
+    .ci-ph{background:#eef2ff;}
+    .ci-em{background:#fff7e6;}
+    .ci-lo{background:#ffeef0;}
+    .citem-label{font-size:0.7rem;color:var(--gray);margin-bottom:0.1rem;font-weight:400;}
+    .citem-val{font-weight:500;font-size:0.88rem;}
+    .contact-form{background:white;border-radius:20px;border:1px solid var(--border);padding:2rem;box-shadow:0 4px 30px rgba(0,0,0,0.04);}
+    .contact-form h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;margin-bottom:1.5rem;color:var(--ink);}
+    .fg{margin-bottom:1rem;}
+    .fg label{font-size:0.75rem;font-weight:600;color:var(--gray);display:block;margin-bottom:0.4rem;letter-spacing:0.3px;text-transform:uppercase;}
+    .fg input,.fg textarea{
+      width:100%;padding:0.75rem 1rem;
+      border:1.5px solid var(--border);border-radius:10px;
+      font-family:'Outfit',sans-serif;font-size:0.88rem;
+      color:var(--ink);background:var(--cream);
+      transition:border-color 0.2s;resize:none;
+    }
+    .fg input:focus,.fg textarea:focus{outline:none;border-color:var(--green);background:white;}
+    .fsub{
+      width:100%;background:var(--green);color:white;border:none;
+      padding:0.9rem;border-radius:10px;
+      font-family:'Outfit',sans-serif;font-size:0.92rem;font-weight:600;
+      cursor:pointer;transition:all 0.2s;margin-top:0.5rem;letter-spacing:0.2px;
+    }
+    .fsub:hover{background:var(--green2);}
+    @media(max-width:768px){
+      .prod-banner,.contact-wrap{grid-template-columns:1fr;gap:2rem;}
+      .prod-banner-right{grid-template-columns:repeat(4,1fr);}
+      .why{margin:0 3%;padding:50px 5%;}
+      .hero{padding:100px 5% 60px;}
+    }
+    @media(max-width:500px){
+      .prod-banner-right{grid-template-columns:1fr 1fr;}
+    }
+
+    /* ── FOOTER ── */
+    footer{background:var(--ink);color:rgba(255,255,255,0.5);text-align:center;padding:2rem 5%;font-size:0.82rem;}
+    footer strong{color:white;font-family:'Cormorant Garamond',serif;font-size:1rem;}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+    .hero-inner{animation:fadeUp 0.7s ease both;}
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">Taqi <b>Disposable</b> Trader</a>
+  <ul class="nav-links">
+    <li><a href="products.html">Products</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://wa.me/923100222652" class="nav-wa">💬 WhatsApp</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-deco"></div>
+  <div class="hero-inner">
+    <div class="hero-pill"><span></span> Karachi ka Trusted Trader</div>
+    <h1>Quality<br/><em>Disposables</em><br/>Best Price</h1>
+    <p>Restaurants, events, ghar — sab ke liye premium disposable items. Bulk orders welcome, wholesale rates available.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/923100222652" class="btn-solid">💬 WhatsApp Order</a>
+      <a href="products.html" class="btn-outline">📦 View Products</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-n">500+</div><div class="stat-l">Happy Customers</div></div>
+      <div class="stat"><div class="stat-n">30+</div><div class="stat-l">Products</div></div>
+      <div class="stat"><div class="stat-n">5★</div><div class="stat-l">Google Rating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS BANNER -->
+<section class="prod-banner" id="products">
+  <div class="prod-banner-left">
+    <div class="eyebrow">Our Products</div>
+    <h2>Sab Kuch Ek Jagah Milta Hai</h2>
+    <p>Aluminium boxes se le kar cups, containers, packaging — har cheez best quality mein available hai.</p>
+    <div class="prod-chips">
+      <span class="chip">🥡 Aluminium Boxes</span>
+      <span class="chip">🥤 Cups & Glasses</span>
+      <span class="chip">📦 Containers</span>
+      <span class="chip">🛍️ Packaging</span>
+      <span class="chip">🍕 Pizza Boxes</span>
+      <span class="chip">🗑️ Garbage Bags</span>
+    </div>
+    <a href="products.html" class="btn-solid">📦 View All 30 Products</a>
+  </div>
+  <div class="prod-banner-right">
+    <div class="mini-card"><div class="mini-icon">🥡</div><div class="mini-name">Aluminium Box</div></div>
+    <div class="mini-card"><div class="mini-icon">🥤</div><div class="mini-name">Cups & Glasses</div></div>
+    <div class="mini-card"><div class="mini-icon">📦</div><div class="mini-name">Containers</div></div>
+    <div class="mini-card"><div class="mini-icon">🛍️</div><div class="mini-name">Food Bags</div></div>
+    <div class="mini-card"><div class="mini-icon">🍕</div><div class="mini-name">Pizza Boxes</div></div>
+    <div class="mini-card"><div class="mini-icon">🗑️</div><div class="mini-name">Garbage Bags</div></div>
+    <div class="mini-card"><div class="mini-icon">🎁</div><div class="mini-name">Cling Film</div></div>
+    <div class="mini-card"><div class="mini-icon">🍟</div><div class="mini-name">Fries Bowl</div></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<div class="why" id="why">
+  <div class="eyebrow">Why Choose Us</div>
+  <h2>Kyun Chunein Taqi Traders?</h2>
+  <p>Hum sirf products nahi, bharosa dete hain — quality, price aur service mein.</p>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-card-icon">💰</div><div class="why-card-title">Best Wholesale Price</div><div class="why-card-desc">Market mein sabse competitive rates. Bulk mein aur bhi sasta.</div></div>
+    <div class="why-card"><div class="why-card-icon">✅</div><div class="why-card-title">Quality Guaranteed</div><div class="why-card-desc">Sirf trusted brands aur tested quality products.</div></div>
+    <div class="why-card"><div class="why-card-icon">📦</div><div class="why-card-title">Bulk Orders Welcome</div><div class="why-card-desc">Events, restaurants, shops — bade orders ke liye special discount.</div></div>
+    <div class="why-card"><div class="why-card-icon">⭐</div><div class="why-card-title">5 Star Rated</div><div class="why-card-desc">Google par 5 star rating — customers ki trust hamari pehchaan.</div></div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-wrap">
+    <div class="contact-left">
+      <div class="eyebrow">Contact Us</div>
+      <h2>Order Karo Aaj Hi</h2>
+      <p>Mon–Sat: 10:00 AM – 8:00 PM &nbsp;|&nbsp; Sun: 10:00 AM – 4:00 PM</p>
+      <a href="https://wa.me/923100222652" class="citem">
+        <div class="citem-icon ci-wa">💬</div>
+        <div><div class="citem-label">WhatsApp</div><div class="citem-val">+92 310 0222652</div></div>
+      </a>
+      <div class="citem" style="cursor:default;">
+        <div class="citem-icon ci-ph">📞</div>
+        <div><div class="citem-label">Phone</div><div class="citem-val">0310 0222652</div></div>
+      </div>
+      <a href="mailto:info@taqidisposables.com" class="citem">
+        <div class="citem-icon ci-em">📧</div>
+        <div><div class="citem-label">Email</div><div class="citem-val">info@taqidisposables.com</div></div>
+      </a>
+      <a href="https://maps.google.com/?q=24.9378723,67.0789133" target="_blank" class="citem">
+        <div class="citem-icon ci-lo">📍</div>
+        <div><div class="citem-label">Location</div><div class="citem-val">M-7C, Water Pump, UK Square, Block 16, Gulberg Town, Karachi</div></div>
+      </a>
+    </div>
+    <div class="contact-form">
+      <h3>Inquiry Bhejo</h3>
+      <div class="fg"><label>Aapka Naam</label><input type="text" placeholder="Full name"/></div>
+      <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+92 3XX XXXXXXX"/></div>
+      <div class="fg"><label>Kya Chahiye?</label><textarea rows="4" placeholder="Product aur quantity batayein..."></textarea></div>
+      <button class="fsub" onclick="alert('Shukriya! Hum jald hi contact karenge.')">📨 Inquiry Bhejo</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Taqi Disposable Trader</strong> &nbsp;·&nbsp; Gulberg Town, Karachi &nbsp;·&nbsp; Mon–Sat 10AM–8PM &nbsp;·&nbsp; Sun 10AM–4PM &nbsp;·&nbsp; © 2026</p>
+</footer>
+
+</body>
+</html>
